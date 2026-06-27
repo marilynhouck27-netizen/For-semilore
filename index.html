@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ff5f9e,#ff8dc7);
+overflow:hidden;
+}
+.card{
+background:#fff;
+padding:35px;
+border-radius:20px;
+width:90%;
+max-width:500px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+h1{color:#ff2d55;}
+#message{
+min-height:100px;
+margin:20px 0;
+font-size:18px;
+line-height:1.6;
+color:#444;
+}
+img{
+width:220px;
+border-radius:20px;
+margin:20px 0;
+}
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+transition:.3s;
+}
+#open{
+background:#ff2d55;
+color:white;
+}
+#question{
+display:none;
+margin-top:20px;
+}
+.buttons{
+position:relative;
+height:100px;
+margin-top:20px;
+}
+#yes{
+background:#2ecc71;
+color:white;
+}
+#no{
+background:#e74c3c;
+color:white;
+position:absolute;
+left:160px;
+}
+#result{
+margin-top:25px;
+font-size:22px;
+color:#ff2d55;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️ Hey Beautiful ❤️</h1>
+
+<p id="message"></p>
+
+<img src="https://picsum.photos/300" alt="Photo">
+
+<br>
+
+<button id="open">Open My Heart ❤️</button>
+
+<div id="question">
+
+<h2>Will you be my girlfriend? 🥹❤️</h2>
+
+<div class="buttons">
+<button id="yes">YES ❤️</button>
+<button id="no">NO 😭</button>
+</div>
+
+</div>
+
+<div id="result"></div>
+
+<audio id="music" src="song.mp3"></audio>
+
+</div>
+
+<script>
+
+const text = `Hey Zariyah ❤️
+
+I've been thinking about this for a while because I wanted to ask you the right way. You deserve more than just a random text because you're genuinely someone who's become really special to me.
+
+From the first conversations we had, you made my life brighter. I don't know if you realise it, but you have this calm, nonchalant energy that I honestly love. You don't even try, yet you somehow make everything feel easy. Being around you just feels different.
+
+And I have to say it... your forehead really does shine. 😂✨ It's one of those little things I always tease you about because it's become something that reminds me of you. Then you put on your glasses, and somehow you get even cuter. I honestly don't know how you do it, but you make wearing glasses look perfect.
+
+I love the random pictures you send, our little conversations, the way you make me smile without even trying, and all the little things that make you... you. Those moments have slowly become some of my favourite parts of every day.
+
+You've shown me that love isn't always loud. Sometimes it's in the smallest moments, and you've given me so many of those moments without even realising it.
+
+I don't want this to be just another message that gets forgotten. I want you to know that every single word here comes straight from my heart.
+
+So today, I'm asking you properly...
+
+Zariyah,
+
+Would you do me the honour of being my girlfriend? 🥹💍❤️
+
+No matter what your answer is, thank you for making me happier just by being in my life.
+
+I love you, and I hope we can make many more beautiful memories together. ❤️`;
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+
+document.getElementById("open").onclick=function(){
+
+document.getElementById("music").play().catch(()=>{});
+
+this.style.display="none";
+
+document.getElementById("question").style.display="block";
+
+}
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+const x=Math.random()*250-125;
+const y=Math.random()*100-50;
+
+no.style.transform=`translate(${x}px,${y}px)`;
+
+});
+
+document.getElementById("yes").onclick=function(){
+
+confetti({
+particleCount:350,
+spread:180
+});
+
+document.getElementById("question").style.display="none";
+
+document.getElementById("result").innerHTML=`
+❤️ SHE SAID YES ❤️
+<br><br>
+You just made me the happiest person alive. 🥹❤️
+<br><br>
+I love you.
+`;
+
+}
+
+</script>
+
+</body>
+</html>
